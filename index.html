@@ -28,7 +28,8 @@ h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;margin:0
 .script{font-family:"Great Vibes",cursive;font-weight:400}
 .ar{font-family:"Amiri",serif;direction:rtl;unicode-bidi:isolate;color:var(--gold2);line-height:1.9;font-weight:400}
 .ar-t{font-family:"Cormorant Garamond",serif;font-style:italic;color:var(--muted);font-size:clamp(15px,2.8vw,18px);margin:2px 0 0}
-.gold{background:linear-gradient(105deg,transparent 42%,rgba(255,250,228,.95) 50%,transparent 58%),linear-gradient(180deg,#fbe9b2 0%,#e6c274 30%,#a97b2e 52%,#efd08a 72%,#b8893a 100%);background-size:250% 100%,100% 100%;background-repeat:no-repeat;background-position:160% 0,0 0;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 1px 0 rgba(0,0,0,.45)) drop-shadow(0 0 14px rgba(212,175,97,.22));animation:glint 5s ease-in-out infinite}
+.gold{background:linear-gradient(105deg,transparent 42%,rgba(255,250,228,.95) 50%,transparent 58%),linear-gradient(180deg,#fbe9b2 0%,#e6c274 30%,#a97b2e 52%,#efd08a 72%,#b8893a 100%);background-size:250% 100%,100% 100%;background-repeat:no-repeat;background-position:160% 0,0 0;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 1px 0 rgba(0,0,0,.45)) drop-shadow(0 0 14px rgba(212,175,97,.22));animation:glint 5s ease-in-out infinite;padding:.06em .22em .12em}
+.script.gold{padding:.1em .35em .2em}
 @keyframes glint{0%,35%{background-position:160% 0,0 0}75%,100%{background-position:-60% 0,0 0}}
 .rv{opacity:0;transition:opacity 1.2s ease,transform 1.2s cubic-bezier(.2,.7,.2,1),filter 1.2s ease}
 .rv,.rv[data-rv=up]{transform:translateY(40px)}.rv[data-rv=left]{transform:translateX(-60px)}.rv[data-rv=right]{transform:translateX(60px)}.rv[data-rv=zoom]{transform:scale(.85)}.rv[data-rv=blur]{filter:blur(12px);transform:scale(1.06)}
@@ -178,14 +179,14 @@ section{position:relative;padding:clamp(90px,15vh,150px) 20px;text-align:center}
 #hero .heart{display:inline-block;animation:beat 1.4s ease-in-out infinite}
 @keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.28)}30%{transform:scale(1)}45%{transform:scale(1.15)}}
 #hero .sub{font-size:clamp(17px,3vw,20px);color:var(--muted);margin:14px 0 26px}
-.names{font-size:clamp(58px,14vw,118px);line-height:1;margin:0;color:var(--gold2);filter:drop-shadow(0 2px 0 rgba(0,0,0,.4)) drop-shadow(0 0 22px rgba(212,175,97,.3))}
-.names .ch{background:linear-gradient(180deg,#fbe9b2 0%,#e6c274 30%,#a97b2e 52%,#efd08a 72%,#b8893a 100%);-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 .04em}
+.names{font-size:clamp(46px,12.2vw,112px);line-height:1;margin:0;color:var(--gold2);filter:drop-shadow(0 2px 0 rgba(0,0,0,.4)) drop-shadow(0 0 22px rgba(212,175,97,.3))}
+.names .ch{background:linear-gradient(180deg,#fbe9b2 0%,#e6c274 30%,#a97b2e 52%,#efd08a 72%,#b8893a 100%);-webkit-background-clip:text;background-clip:text;color:transparent;padding:.12em .3em .18em;margin:-.12em -.3em -.18em}
 .names .ch{display:inline-block;opacity:0;transform:translateY(.4em) rotate(8deg);filter:blur(6px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1),filter .9s ease}
 .started .names .ch{opacity:1;transform:none;filter:none}
 .amp{display:block;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:clamp(28px,6vw,44px);color:var(--gold);margin:6px 0;opacity:0;transform:scale(.4);transition:all 1s 1.4s cubic-bezier(.3,1.6,.5,1)}
 .started .amp{opacity:1;transform:none}
-.hdate{margin-top:30px;display:inline-flex;align-items:center;gap:16px;font-family:"Cormorant Garamond",serif;font-size:clamp(20px,4.2vw,28px);letter-spacing:.12em;color:var(--gold2)}
-.hdate i{display:block;width:40px;height:1px;background:var(--gold)}
+.hdate{margin-top:30px;display:inline-flex;align-items:center;gap:clamp(8px,3vw,16px);white-space:nowrap;font-family:"Cormorant Garamond",serif;font-size:clamp(18px,4.6vw,28px);letter-spacing:.12em;color:var(--gold2)}
+.hdate i{display:block;flex:none;width:clamp(14px,6vw,40px);height:1px;background:var(--gold)}
 .htime{margin-top:6px;font-size:15px;letter-spacing:.25em;color:var(--muted)}
 .fadeL{opacity:0;transform:translateY(20px);transition:all 1.2s ease}
 .started .fadeL{opacity:1;transform:none}
@@ -496,7 +497,7 @@ section{position:relative;padding:clamp(90px,15vh,150px) 20px;text-align:center}
     const base = parseFloat(el.dataset.d);
     let i = 0;
     el.innerHTML = el.textContent.split(" ").map(word =>
-      '<span style="white-space:nowrap;display:inline-block">' + [...word].map(c =>
+      '<span style="white-space:nowrap;display:inline-block;margin:0 .16em">' + [...word].map(c =>
         '<span class="ch" aria-hidden="true" style="transition-delay:' + (base + (i++) * 0.06).toFixed(2) + 's">' + c + '</span>'
       ).join("") + '</span>'
     ).join(" ");
